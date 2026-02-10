@@ -1,17 +1,16 @@
 import Capitalization.Capitalization;
 import DecorativePattern.*;
 import RegexPassswordValidator.RegexValidator;
-import passwordValidation.BlankPasswordException;
-import passwordValidation.PasswordValidation;
-import passwordValidation.PasswordValidationException;
-
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.security.SecureRandom;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
 public class Main {
-    static void main() {
+    static void main() throws IOException {
 //        String[] names = {
 //                "Nnaji Moses",
 //                "Ijioma Nissi",
@@ -55,6 +54,24 @@ public class Main {
 
         String words = "this is a test";
         IO.println(Capitalization.capitalize(words));
+        /***
+         * 1.create a path that points to a  location on the computer
+         * 2. use a method of class file to operate the file
+         *
+         */
+
+        String fileLocation ="/home/notdotun/Desktop/GITHUB/javaTiertwo/SplittingProgram/src/example";
+        String fileName = "test.json";
+        Path locationPath = Path.of(fileLocation, fileName);
+        IO.println(locationPath.getFileSystem());
+        Files.createFile(locationPath);
+
+        String fileLocation2 ="/home/notdotun/Desktop/GITHUB/javaTiertwo/SplittingProgram/src/example";
+        String fileNameYaml = "test.yaml";
+       Path locationPathYaml = Path.of(fileLocation2, fileNameYaml);
+        IO.println(locationPath.getFileSystem());
+        Files.createFile(locationPathYaml);
+
 
     }
 
