@@ -5,8 +5,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 public class CustomFileWriter {
-
-
     public static void writeJsonToFile(Path path, String json) throws IOException {
         Files.writeString(path,json);
     }
